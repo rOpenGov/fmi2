@@ -3,7 +3,8 @@
 #'
 #' @param x The FMI dataset, which you want to add weather station info into.
 #' @param crs The coordinate reference system to be used. The default value is `4258`,
-#'  which is the default used by the FMI API.
+#'  which is the default used by the FMI API. `NULL` uses the coordinate
+#'  reference system of `x`.
 #'
 #' @importFrom dplyr select rename
 #' @importFrom sf st_as_sf st_join st_nearest_feature st_transform
@@ -26,6 +27,12 @@ add_station <- function(x, crs = 4258){
 
   # Get dataset attributes
   attri <- attributes(x)
+
+  # The get_*() wrappers pass their own crs argument, which is NULL by
+  # default; use the coordinate reference system of the data in that case.
+  if (is.null(crs)) {
+    crs <- sf::st_crs(x)
+  }
 
   # Get weather station data
   stations <- fmi_stations() %>%

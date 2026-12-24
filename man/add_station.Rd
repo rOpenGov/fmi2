@@ -10,7 +10,8 @@ add_station(x, crs = 4258)
 \item{x}{The FMI dataset, which you want to add weather station info into.}
 
 \item{crs}{The coordinate reference system to be used. The default value is \code{4258},
-which is the default used by the FMI API.}
+which is the default used by the FMI API. \code{NULL} uses the coordinate
+reference system of \code{x}.}
 }
 \value{
 sf object
