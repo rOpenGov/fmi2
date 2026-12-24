@@ -18,7 +18,8 @@
 #' spatial resolution is used:
 #'   \describe{
 #'     \item{PRA_PT1H_ACC}{Hourly precipitation amount (mm)}
-#'     \item{rrday}{Daily precipitation amount (mm)}
+#'     \item{rrday}{Daily precipitation amount (mm). Days without any
+#'       precipitation, which FMI codes as -1, are returned as 0.}
 #'     \item{rrmon}{Monthly precipitation amount (mm)}
 #'   }
 #' @export
