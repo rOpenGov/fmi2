@@ -132,7 +132,7 @@ valid_bbox <- function(bbox){
     } else {
       return(FALSE)
     }
-  } else if (inherits(bbox, "numeric")){
+  } else if (is.numeric(bbox)){
     if (all(dplyr::between(bbox[c(1,3)], 15, 40)) && all(dplyr::between(bbox[c(2,4)], 50, 80))) {
       return(TRUE)
     } else {
