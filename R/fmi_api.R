@@ -69,6 +69,13 @@ fmi_api <- function(request, storedquery_id = NULL, ...) {
     queries <- append(queries, list(storedquery_id = storedquery_id, ...))
   }
 
+  # The FMI API takes the bounding box as one comma-separated value. A
+  # numeric vector such as c(22, 64, 24, 68), as documented in the
+  # observation functions, is collapsed into that form.
+  if (length(queries$bbox) > 1) {
+    queries$bbox <- paste(queries$bbox, collapse = ",")
+  }
+
   # Check if there are several parameters arguments
   if (length(queries$parameters) > 1){
     para <- queries$parameters

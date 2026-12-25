@@ -43,7 +43,8 @@
 #' given in `variable` column. Following variables are returned:
 #'   \describe{
 #'     \item{TG_PT12H_min}{Ground minimum temperature (degC)}
-#'     \item{rrday}{Precipitation amount (mm)}
+#'     \item{rrday}{Precipitation amount (mm). FMI codes a day without any
+#'       precipitation as -1; such days are returned as 0.}
 #'     \item{snow}{Snow depth (cm)}
 #'     \item{tday}{Average air temperature (degC)}
 #'     \item{tmin}{Minimum air temperature (degC)}
@@ -175,7 +176,12 @@ obs_weather_daily <- function(starttime = NULL, endtime = NULL, fmisid = NULL, p
                   variable = as.character(.data$variable),
                   # Factor needs to be coerced into character first
                   value = as.numeric(as.character(.data$value))) %>%
-    dplyr::mutate(value = ifelse(is.nan(.data$value), NA, .data$value))
+    dplyr::mutate(value = ifelse(is.nan(.data$value), NA, .data$value)) %>%
+    # FMI reports a day without any precipitation as rrday = -1 (and a day
+    # with less than 0.1 mm as 0). Return both as 0 mm so that the variable
+    # is an amount that can be summed and averaged.
+    dplyr::mutate(value = ifelse(.data$variable == "rrday" & .data$value %in% -1,
+                                 0, .data$value))
 
   # Check for duplicate values
   sf_obj <- sf_obj %>%

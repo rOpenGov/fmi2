@@ -55,7 +55,8 @@ sf object in a long (melted) form. Observation variables names are
 given in \code{variable} column. Following variables are returned:
 \describe{
 \item{TG_PT12H_min}{Ground minimum temperature (degC)}
-\item{rrday}{Precipitation amount (mm)}
+\item{rrday}{Precipitation amount (mm). FMI codes a day without any
+precipitation as -1; such days are returned as 0.}
 \item{snow}{Snow depth (cm)}
 \item{tday}{Average air temperature (degC)}
 \item{tmin}{Minimum air temperature (degC)}
